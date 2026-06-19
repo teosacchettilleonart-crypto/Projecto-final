@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Piloto Perdido</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+  <div id="screen-welcome" class="screen active">
+    <div class="welcome-bg">
+      <div class="plane-silhouette">✈</div>
+      <div class="radar-ring"></div>
+      <div class="radar-ring delay1"></div>
+      <div class="radar-ring delay2"></div>
+    </div>
+    <div class="welcome-content">
+      <p class="eyebrow">▶ UN JUEGO DE AVENTURA Y SUPERVIVENCIA</p>
+      <h1 class="game-title">EL PILOTO<br><span class="accent">PERDIDO</span></h1>
+      <p class="subtitle">Tu vuelo de entrenamiento salió mal.<br>Ahora debes sobrevivir y escapar.</p>
+      <button class="btn-primary" onclick="game.goToNameScreen()">INICIAR MISIÓN</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE NOMBRE -->
+  <div id="screen-name" class="screen">
+    <div class="name-screen-inner">
+      <p class="eyebrow">▶ IDENTIFICACIÓN DEL PILOTO</p>
+      <h2>¿Cuál es tu nombre,<br>piloto?</h2>
+      <input type="text" id="player-name-input" class="name-input" placeholder="Escribe tu nombre aquí..." maxlength="20" />
+      <button class="btn-primary" onclick="game.setName()">CONFIRMAR</button>
+      <p id="name-error" class="error-msg hidden">⚠ Ingresa un nombre válido</p>
+    </div>
+  </div>
+
+  <!-- HUD DEL JUEGO -->
+  <div id="game-hud" class="hidden">
+    <div class="hud-left">
+      <span class="hud-label">PILOTO</span>
+      <span id="hud-name" class="hud-value">—</span>
+    </div>
+    <div class="hud-center">
+      <span class="hud-label">NIVEL</span>
+      <span id="hud-level" class="hud-value">1 / 3</span>
+    </div>
+    <div class="hud-right">
+      <span class="hud-label">VIDAS</span>
+      <span id="hud-lives" class="hud-value">❤ ❤ ❤</span>
+    </div>
+    <div class="hud-score-wrap">
+      <span class="hud-label">PUNTOS</span>
+      <span id="hud-score" class="hud-value">0</span>
+    </div>
+  </div>
+
+  <!-- PANTALLA PRINCIPAL DEL JUEGO -->
+  <div id="screen-game" class="screen">
+    <div id="scene-image-wrap">
+      <div id="scene-image" class="scene-image"></div>
+      <div id="scene-overlay" class="scene-overlay"></div>
+    </div>
+    <div class="game-panel">
+      <div id="story-box">
+        <p id="level-tag" class="level-tag">NIVEL 1</p>
+        <p id="story-text" class="story-text"></p>
+      </div>
+      <div id="choices" class="choices"></div>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE DERROTA -->
+  <div id="screen-defeat" class="screen">
+    <div class="end-screen defeat">
+      <div class="crash-icon">💥</div>
+      <p class="eyebrow">▶ MISIÓN FALLIDA</p>
+      <h2 id="defeat-title">La isla ganó...</h2>
+      <p id="defeat-text" class="end-text"></p>
+      <div class="score-display">
+        <span class="hud-label">PUNTUACIÓN FINAL</span>
+        <span id="defeat-score" class="big-score">0</span>
+      </div>
+      <button class="btn-primary" onclick="game.restart()">INTENTAR DE NUEVO</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA DE VICTORIA -->
+  <div id="screen-victory" class="screen">
+    <div class="end-screen victory">
+      <div class="win-icon">🏆</div>
+      <p class="eyebrow">▶ MISIÓN COMPLETADA</p>
+      <h2 id="victory-title">¡Escapaste!</h2>
+      <p id="victory-text" class="end-text"></p>
+      <div class="score-display">
+        <span class="hud-label">PUNTUACIÓN FINAL</span>
+        <span id="victory-score" class="big-score">0</span>
+      </div>
+      <div id="ending-badge" class="ending-badge"></div>
+      <button class="btn-primary" onclick="game.restart()">JUGAR DE NUEVO</button>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE DAÑO -->
+  <div id="damage-overlay" class="damage-overlay hidden"></div>
+
+  <!-- NOTIFICACIÓN DE ITEM -->
+  <div id="item-toast" class="item-toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
